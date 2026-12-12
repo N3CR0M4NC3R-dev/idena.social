@@ -1,23 +1,18 @@
 {
   "targets": {
-    "debug": {
-      "outFile": "build/debug.wasm",
-      "textFile": "build/debug.wat",
-      "sourceMap": true,
-      "debug": true
-    },
     "release": {
-      "outFile": "build/release.wasm",
-      "textFile": "build/release.wat",
       "sourceMap": true,
       "optimizeLevel": 3,
       "shrinkLevel": 0,
       "converge": false,
       "noAssert": false
+    },
+    "test": {
+      "optimizeLevel": 3,
+      "shrinkLevel": 0,
+      "noAssert": false,
+      "use": ["TEST_IDENTITY_PROMISE_GAS=1"]
     }
-  },
-  "options": {
-    "bindings": "esm"
   },
   "extends": "idena-sdk-as/asconfig.json"
 }
